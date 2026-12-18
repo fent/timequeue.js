@@ -5,6 +5,7 @@ A queue with custom concurrency and time limits. Inspired by [async/queue](https
 [![npm](https://img.shields.io/npm/v/timequeue)](https://www.npmjs.com/package/timequeue)
 [![Node.js CI](https://github.com/fent/timequeue.js/actions/workflows/nodejs.yml/badge.svg)](https://github.com/fent/timequeue.js/actions/workflows/nodejs.yml)
 [![codecov](https://codecov.io/gh/fent/timequeue.js/branch/master/graph/badge.svg)](https://codecov.io/gh/fent/timequeue.js)
+[![CodSpeed Badge](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://codspeed.io/fent/timequeue.js)
 
 # Usage
 
