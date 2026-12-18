@@ -2,6 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "target": "es2022",
+    "useDefineForClassFields": false,
     "declaration": true,
     "sourceMap": true,
     "outDir": "./dist"
