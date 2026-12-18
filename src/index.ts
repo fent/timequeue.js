@@ -19,7 +19,7 @@ class TimeQueue extends EventEmitter {
   public timeout: number;
 
   private _isWorkerAsync: boolean;
-  private _timers: NodeJS.Timeout[];
+  private _timers: Set<NodeJS.Timeout>;
   private _generation = 0;
   private _clearing: Promise<void> | null = null;
   public store: TimeQueue.Store;
@@ -45,7 +45,7 @@ class TimeQueue extends EventEmitter {
     this.timeout = options.timeout || 0;
     this.store =
       options.store || new MemoryStore({ maxQueued: this.maxQueued });
-    this._timers = [];
+    this._timers = new Set();
   }
 
   /**
@@ -110,15 +110,14 @@ class TimeQueue extends EventEmitter {
     if (every) {
       tookLongerThanEvery = false;
 
-      this._timers.push(
-        setTimeout(() => {
-          tookLongerThanEvery = true;
-          this._timers.shift();
-          if (finished) {
-            this._next();
-          }
-        }, every),
-      );
+      const timer = setTimeout(() => {
+        tookLongerThanEvery = true;
+        this._timers.delete(timer);
+        if (finished) {
+          this._next();
+        }
+      }, every);
+      this._timers.add(timer);
     } else {
       tookLongerThanEvery = true;
     }
@@ -217,7 +216,7 @@ class TimeQueue extends EventEmitter {
     for (const t of this._timers) {
       clearTimeout(t);
     }
-    this._timers = [];
+    this._timers.clear();
     this.intransit = 0;
     this.active = 0;
     const clearing = this.store.clear();
