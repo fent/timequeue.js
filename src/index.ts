@@ -132,10 +132,11 @@ class TimeQueue extends EventEmitter {
     const taskCallback = (err: Error | null, result?: unknown) => {
       // If this task has timed out, and the callback is called again
       // from the worker, ignore it.
-      if (!taskTimedOut) {
-        clearTimeout(tid);
-      } else {
+      if (taskTimedOut) {
         return;
+      }
+      if (tid) {
+        clearTimeout(tid);
       }
 
       // Check that this callback is only called once.
